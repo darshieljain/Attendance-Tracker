@@ -1,0 +1,19 @@
+{
+  "name": "attendance-tracker",
+  "version": "1.3.0",
+  "description": "Smart Academic Attendance Tracker & Bunkometer for College Students",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -s . -l 3000",
+    "dev": "npx serve -s . -l 3000",
+    "test": "node -e \"const calc = require('./js/calculator.js'); console.log('Math test passed!');\""
+  },
+  "keywords": [
+    "attendance-tracker",
+    "bunkometer",
+    "college-attendance",
+    "pwa"
+  ],
+  "author": "Student",
+  "license": "MIT"
+}

@@ -1,0 +1,220 @@
+/* ==========================================================================
+   IIT BHU Attendance Tracker - Responsive & Print Styles (responsive.css)
+   ========================================================================== */
+
+/* Bottom Navigation Bar for Mobile */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-height);
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-subtle);
+  z-index: 90;
+  padding: 0 0.5rem;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  flex: 1;
+}
+
+.mobile-nav-item svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.mobile-nav-item.active {
+  color: var(--brand-primary);
+}
+
+.mobile-nav-item.active svg {
+  stroke-width: 2.4;
+}
+
+/* Tablet & Mobile Breakpoints */
+@media (max-width: 900px) {
+  .stats-hero {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .hero-right {
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1rem;
+  }
+
+  .simulator-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .app-container {
+    padding: 0 1rem 5.5rem 1rem;
+  }
+
+  .nav-tabs {
+    display: none; /* Switch to bottom navigation bar on mobile */
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+  }
+
+  .today-slot-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .slot-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .slot-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .forecaster-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: 5rem;
+    max-width: none;
+  }
+
+  .calendar-day-cell {
+    min-height: 62px;
+    padding: 0.3rem;
+    gap: 0.2rem;
+  }
+
+  .calendar-day-number {
+    font-size: 0.75rem;
+  }
+
+  .cal-chip {
+    padding: 0.1rem 0.25rem;
+    font-size: 0.58rem;
+  }
+
+  .calendar-header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .calendar-filter-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+  }
+
+  .brand-badge {
+    display: none;
+  }
+
+  .counter-box {
+    padding: 0.4rem;
+  }
+}
+
+/* ==========================================================================
+   Print / Export Report Styles
+   ========================================================================== */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    background-image: none !important;
+  }
+
+  .app-header,
+  .mobile-bottom-nav,
+  .btn,
+  .slot-actions,
+  .counter-actions,
+  .toast-container,
+  .nav-tabs,
+  .search-input-wrap {
+    display: none !important;
+  }
+
+  .app-container {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .subject-card,
+  .stats-hero,
+  .today-slot-card,
+  .log-table-container {
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .overall-ring-pct,
+  .subject-ring-pct,
+  .stat-card-value,
+  .subject-code {
+    color: #000 !important;
+  }
+}
